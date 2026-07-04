@@ -1,0 +1,2 @@
+- [Expo SSE streaming pattern](expo-sse-streaming.md) — use expo/fetch + getReader() for SSE; separate JSON parse errors from intentional throws in the SSE loop.
+- [expo-clipboard incompatibility](expo-clipboard-issue.md) — expo-clipboard causes Metro watcher crash in this environment; use react-native Share API instead.

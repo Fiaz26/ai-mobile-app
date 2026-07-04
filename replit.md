@@ -1,6 +1,6 @@
-# [Project name]
+# AI Digital Tools Hub
 
-_Replace the heading above with the project's name, and this line with one sentence describing what this app does for users._
+A mobile app featuring 33 AI-powered tools for SEO, writing, social media, prompts, business, and utilities — powered by OpenAI via the user's API key.
 
 ## Run & Operate
 
@@ -30,7 +30,15 @@ _Populate as you build — non-obvious choices a reader couldn't infer from the 
 
 ## Product
 
-_Describe the high-level user-facing capabilities of this app once they exist._
+33 AI tools organized into 6 categories: SEO & Research, Writing & Content, Social Media, Prompts & AI, Business Tools, and Utilities. Users browse or search tools, fill in inputs, and get streaming AI-generated output. Favorites and history are persisted locally via AsyncStorage.
+
+## Architecture decisions
+
+- Expo mobile app (frontend) + Express API server (backend AI proxy)
+- AI calls are server-side via OpenAI SDK with `OPENAI_API_KEY` secret
+- Streaming responses use SSE (text/event-stream) from server → `expo/fetch` ReadableStream on mobile
+- AsyncStorage used for favorites and generation history (no DB needed)
+- Simple in-memory rate limiter on `/api/ai/generate` (30 req/min per IP)
 
 ## User preferences
 
