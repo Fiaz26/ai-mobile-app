@@ -1,2 +1,3 @@
 - [Expo SSE streaming pattern](expo-sse-streaming.md) — use expo/fetch + getReader() for SSE; separate JSON parse errors from intentional throws in the SSE loop.
 - [expo-clipboard incompatibility](expo-clipboard-issue.md) — expo-clipboard causes Metro watcher crash in this environment; use react-native Share API instead.
+- [Replit autoscale health-check constraints](replit-autoscale-health-check.md) — probe window is ~340ms; use early-start pattern for API, direct node for static servers, no --enable-source-maps.

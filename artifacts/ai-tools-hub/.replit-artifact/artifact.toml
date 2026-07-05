@@ -18,11 +18,17 @@ run = "pnpm --filter @workspace/ai-tools-hub run dev"
 args = ["pnpm", "--filter", "@workspace/ai-tools-hub", "run", "build"]
 
 [services.production.run]
-args = ["pnpm", "--filter", "@workspace/ai-tools-hub", "run", "serve"]
+# Use direct node invocation (not pnpm) to avoid ~500ms pnpm startup overhead.
+# The health-check window is only ~340ms; pnpm overhead would push serve.js
+# past that deadline before it can accept its first connection.
+args = ["node", "artifacts/ai-tools-hub/server/serve.js"]
 
 [services.production.run.env]
-PORT = "8080"
+PORT = "18808"
 BASE_PATH = "/"
+
+[services.production.health.startup]
+path = "/status"
 
 [services.env]
 PORT = "18808"
